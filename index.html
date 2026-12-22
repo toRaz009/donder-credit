@@ -1,0 +1,637 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ドンだーひろば クレジット集計</title>
+<style>
+body{margin:0;background:#f6f2eb;color:#27231e;font:1rem/1.65 system-ui,sans-serif}
+main{max-width:38rem;margin:clamp(1rem,7vh,5rem) auto;padding:clamp(1rem,5vw,2.5rem);background:#fffdf9;border:1px solid #d9cfc1;border-radius:1rem}
+h1{font-size:clamp(1.35rem,5vw,2rem);line-height:1.3;margin-top:0}
+h2{font-size:1.15rem;margin-bottom:.5rem}
+a{color:#842e18}li+li{margin-top:.5rem}
+button{padding:.65rem 1rem;border:1px solid #682b17;border-radius:.4rem;background:#923c21;color:white;cursor:pointer;font:inherit}
+textarea{display:block;width:100%;box-sizing:border-box;margin-top:.75rem;font:14px/1.5 monospace}
+summary{cursor:pointer;font-weight:600}
+details{margin:1rem 0;padding:.8rem 0;border-top:1px solid #ded6ca}
+pre{max-height:45vh;overflow:auto;padding:1rem;background:#f6f2eb;font:13px/1.55 monospace;tab-size:2}
+#status:empty{display:none}
+#status{color:#84301a}
+#drag{display:inline-block;background:#923c21;padding:.75rem 1.25rem;color:white;border-radius:.6rem;font-weight:bold;cursor:grab}
+@media(max-width:640px){main{margin:0;border:0;border-radius:0}}
+</style>
+</head>
+<body>
+<main>
+<h1>ドンだーひろば クレジット集計</h1>
+<p>曲ごとのプレイ回数を合計し、1クレジットあたり2曲・3曲・4曲の場合の推定値を表示します。</p>
+<h2>パソコンで登録</h2>
+<p>下のリンクをブラウザのブックマークバーへドラッグしてください。</p>
+<a id="drag" href="javascript:!async%20function(){const%20e=%22https://donderhiroba.jp%22,t=%22/score_list.php%22,n=%22/score_detail.php%22,o=%22donder-credit-bookmarklet%22,r=%22ドンだーひろばにログインし「スコアデータ一覧%20→%20個人プレイ成績」の曲一覧を開いてから実行してください。%22,s=new%20URL(location.href),a=[%22かんたん%22,%22ふつう%22,%22むずかしい%22,%22おに%22,%22おに裏%22];if(s.origin!==e)return%20void%20alert(r);if(document.getElementById(o))return;const%20i=document.createElement(%22div%22);i.id=o;const%20c=i.attachShadow({mode:%22open%22}),l=document.createElement(%22style%22);l.textContent=%22\n%20%20%20%20dialog::backdrop{background:%2316202488}\n%20%20%20%20button,a{font:inherit;cursor:pointer}\n%20%20%20%20button{padding:10px%2014px;border-radius:9px;background:%23f4eee6;color:%23412c22;border:0;margin:4px%205px%204px%200}\n%20%20%20%20button[type=submit],a[download]{display:block;box-sizing:border-box;width:100%25;background:%23ae381d;color:white;padding:12px;text-align:center;border-radius:9px;font-weight:700}\n%20%20%20%20fieldset{border:1px%20solid%20%23d7cfc7;border-radius:10px}\n%20%20%20%20label{padding:5px%200}\n%20%20%20%20input{accent-color:%23ae381d;font:inherit}\n%20%20%20%20input[type=checkbox]{width:18px;height:18px;vertical-align:middle}\n%20%20%20%20progress{width:100%25;accent-color:%23ae381d}\n%20%20%20%20strong{font-size:1.25em;color:%23a2351b}\n%20%20%20%20summary{cursor:pointer;font-weight:bold}\n%20%20%20%20ul,ol{padding-left:1.45em}\n%20%20%20%20li{padding:3px%200}\n%20%20%20%20a{color:%2389301e}\n%20%20%20%20p{margin:12px%200}\n%20%20%22;const%20d=document.createElement(%22dialog%22);function%20u(e,t,n=d){const%20o=document.createElement(e);return%20o.textContent=t,n.append(o),o}c.append(l,d),d.setAttribute(%22aria-labelledby%22,o+%22-title%22),d.style.cssText=%22position:fixed;inset:0;margin:auto;width:min(32rem,calc(100%25%20-%202rem));max-height:85vh;padding:1.25rem;box-sizing:border-box;overflow:auto;border:1px%20solid%20%23cbc8c3;border-radius:1rem;background:%23fffdf9;color:%2327231e;font:16px/1.55%20system-ui,sans-serif;box-shadow:0%2012px%2048px%20%230005;text-align:left%22,document.body.append(i);const%20f=u(%22h2%22,%22ドンだーひろば%20クレジット集計%22);f.id=o+%22-title%22,f.style.cssText=%22font-size:1.2rem;margin:0%200%20.6rem;color:inherit%22;const%20m=u(%22p%22,%22集計条件を選んでください。%22);m.setAttribute(%22role%22,%22status%22);const%20p=u(%22div%22,%22%22),g=u(%22button%22,%22閉じる%22);g.type=%22button%22;const%20h=new%20AbortController,b=new%20Intl.NumberFormat(%22ja-JP%22),w=Symbol.for(%22donder-credit.records.v3%22);let%20x=window[w]??=new%20Map,y=%22%22,v=0,S=!1;function%20_(){if(S&amp;&amp;y)try{sessionStorage.setItem(y,JSON.stringify({savedAt:v,entries:[...x]})),S=!1}catch{y=%22%22}}window.addEventListener(%22pagehide%22,_);let%20k=%22%22;function%20E(t,n){if(!t)return%20null;try{const%20o=new%20URL(t,n);return%20o.origin!==e||o.username||o.password?null:o}catch{return%20null}}function%20N(t,o=!1){if(t?.pathname!==n)return%20null;const%20r=t.searchParams.get(%22song_no%22),s=t.searchParams.get(%22level%22);if(!/^\d+$/.test(r??%22%22)||!/^[1-5]$/.test(s??%22%22))return%20null;const%20a=new%20URL(n,e);a.searchParams.set(%22song_no%22,r),a.searchParams.set(%22level%22,s);const%20i=t.searchParams.get(%22genre%22);return/^\d+$/.test(i??%22%22)&amp;&amp;a.searchParams.set(%22genre%22,i),{song:String(Number(r)),level:s,address:a,unplayed:o}}function%20C(e){return%20e?.querySelector(%22.songNameTitleScore,.songNameFontScore,.songName,.songNameArea%20span%22)?.textContent.replace(/\s+/g,%22%20%22).trim()??%22%22}function%20P(t,o){const%20r=[];for(const%20e%20of%20t.querySelectorAll(&#x27;.buttonList%20a[href],%20a[href*=%22score_detail.php%22]&#x27;)){const%20t=E(e.getAttribute(%22href%22),o),n=e.querySelector(&#x27;img.crown,%20img[src*=%22crown_button_%22]&#x27;),s=N(t,/\/crown_button_none(?:_[\w-]+)?\.(?:png|gif|webp)(?:[?%23]|$)/i.test(n?.getAttribute(%22src%22)??%22%22));s&amp;&amp;(s.title=C(e.closest(%22.contentBox%22)),r.push(s))}for(const%20s%20of%20t.querySelectorAll(%22.contentBox%22)){const%20t=s.querySelector(&#x27;a[href*=%22song_no=%22]&#x27;),a=E(t?.getAttribute(%22href%22),o);if(a&amp;&amp;/^\d+$/.test(a.searchParams.get(%22song_no%22)))for(const%20t%20of%20s.querySelectorAll(%22.buttonList%20img%22)){const%20i=t.closest(%22a%22)?.getAttribute(%22href%22);if(N(E(i,o)))continue;const%20c=[%22easy%22,%22normal%22,%22hard%22,%22oni%22,%22oni_ura%22].findLastIndex(e=%3Et.className.includes(e))+1;if(!c)continue;const%20l=new%20URL(n,e);l.searchParams.set(%22song_no%22,a.searchParams.get(%22song_no%22)),l.searchParams.set(%22level%22,c);const%20d=N(l,/crown_button_none[_.]/.test(t.getAttribute(%22src%22)??%22%22));d.title=C(s),r.push(d)}}return%20r}function%20A(e){const%20t=%22プレイ(?:した)?回数%22,n=%22([0-9]+(?:,[0-9]{3})*)%22,o=new%20RegExp(%22(?:^|[^\\p{L}\\p{N}])%22+t+%22\\s*:?\\s*%22+n+%22\\s*回%22,%22gu%22),r=new%20Set,s=e=%3Er.add(Number(e.replace(/,/g,%22%22))),a=e=%3Ee.normalize(%22NFKC%22).replace(/\s+/g,%22%20%22).trim(),i=new%20RegExp(%22^%22+t+%22\\s*:?$%22),c=new%20RegExp(%22^%22+n+%22\\s*回?$%22),l=e.querySelector(%22.stage_cnt%22);if(l){const%20e=a(l.textContent).match(/[0-9]+(?:,[0-9]{3})*/g),t=1===e?.length?e[0]:void%200;if(void%200!==t){const%20e=Number(t.replace(/,/g,%22%22));if(Number.isSafeInteger(e))return%20e}}const%20d=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);for(let%20e=d.nextNode();e;e=d.nextNode())if(/プレイ/.test(e.data)&amp;&amp;!e.parentElement?.closest(%22script,style,noscript,template%22))for(let%20t=e.parentElement,n=0;t&amp;&amp;n%3C4;t=t.parentElement,n++){const%20e=a(t.textContent);if(e.length%3E250)break;const%20n=[...e.matchAll(o)];if(n.length){n.forEach(e=%3Es(e[1]));break}if(i.test(e)){const%20e=a(t.nextElementSibling?.textContent??%22%22).match(c);if(e){s(e[1]);break}}}if(1!==r.size)return%20null;const[u]=r;return%20Number.isSafeInteger(u)?u:null}d.addEventListener(%22close%22,()=%3E{h.abort(),_(),window.removeEventListener(%22pagehide%22,_),k&amp;&amp;URL.revokeObjectURL(k),i.remove()}),g.onclick=()=%3Ed.close(),d.showModal();let%20L=0;class%20T%20extends%20Error{}async%20function%20z(e){const%20t=400-(Date.now()-L);if(t%3E0&amp;&amp;await%20new%20Promise(e=%3EsetTimeout(e,t)),h.signal.aborted)throw%20new%20T(%22集計を中止しました。%22);L=Date.now();const%20n=new%20AbortController,o=()=%3En.abort();h.signal.addEventListener(%22abort%22,o,{once:!0});const%20r=setTimeout(o,12e3);try{const%20t=await%20fetch(e.href,{method:%22GET%22,credentials:%22same-origin%22,redirect:%22manual%22,signal:n.signal});if(%22opaqueredirect%22===t.type||401===t.status||403===t.status)throw%20new%20T(%22ログイン状態を確認できません。ログインし直してからお試しください。%22);if(429===t.status||503===t.status)throw%20new%20T(%22サイトが混み合っているため、取得を中断しました。%22);if(!t.ok)throw%20new%20Error(%22HTTP%20%22+t.status);const%20o=document.createElement(%22template%22);o.innerHTML=await%20t.text();const%20r=o.content;if(r.querySelector(&#x27;form[action*=%22login%22],%20input[type=%22password%22]&#x27;))throw%20new%20T(%22ログイン画面が返されました。ログインし直してからお試しください。%22);return%20r}finally{clearTimeout(r),h.signal.removeEventListener(%22abort%22,o)}}const%20R=new%20Map,q=[0,0,0,0,0];let%20M=0,U=0,I=0,$=0,j=0,B=%22%22,D=0;const%20O=s.pathname===n&amp;&amp;N(s),F=s.pathname===t,J=new%20Map;if(s.searchParams.has(%22taiko_no%22)||s.pathname.includes(%22login%22))return%20void(m.textContent=r);if(!O){m.textContent=%22再開用データを確認しています…%22;try{const%20se=await%20z(new%20URL(%22/mypage_top.php%22,e)),ae=se.querySelector(%22%23mydon_area%22)?.textContent.match(/太鼓番\s*[:：]\s*(\d{12})(?!\d)/)?.[1];if(ae){y=%22donder-credit.v3.%22+ae;const%20ie=JSON.parse(sessionStorage.getItem(y)||%22null%22);ie&amp;&amp;Date.now()-ie.savedAt%3C864e5?(x=new%20Map(ie.entries.filter(([e,t])=%3E/^\d+\/[1-5]$/.test(e)&amp;&amp;Number.isSafeInteger(t?.count)&amp;&amp;t.count%3E=0&amp;&amp;%22string%22==typeof%20t.name)),v=ie.savedAt):(x=new%20Map,sessionStorage.removeItem(y))}}catch(ce){if(h.signal.aborted)return;if(ce%20instanceof%20T)return%20void(m.textContent=ce.message);y=%22%22}}m.textContent=O?%22表示中の1譜面を確認します。全曲の集計は個人プレイ成績の曲一覧で実行してください。%22:%22集計する難易度を選んでください。%22;const%20H=u(%22form%22,%22%22);d.insertBefore(H,g);const%20W=u(%22fieldset%22,%22%22,H);u(%22legend%22,%22集計する難易度%22,W);const%20G=a.map((e,t)=%3E{const%20n=u(%22label%22,%22%22,W);n.style.cssText=%22display:inline-block;margin-right:.65rem%22;const%20o=u(%22input%22,%22%22,n);return%20o.type=%22checkbox%22,o.checked=!O||Number(O.level)===t+1,o.disabled=!!O,n.append(%22%20%22+e),o}),K=u(%22label%22,%221クレジットあたりの曲数（任意）%20%22,u(%22p%22,%22%22,H)),V=u(%22input%22,%22%22,K);let%20X;if(V.type=%22number%22,V.min=%221%22,V.step=%22any%22,V.placeholder=%22例%203%22,V.style.width=%225rem%22,x.size&amp;&amp;!O){const%20le=u(%22label%22,%22%22,u(%22p%22,%22%22,H));X=u(%22input%22,%22%22,le),X.type=%22checkbox%22,le.append(%22%20保存した回数を消して最初から集計する%22),u(%22p%22,(v?new%20Date(v).toLocaleString(%22ja-JP%22)+%22%20開始・%22:%22%22)+b.format(x.size)+%22譜面を取得済みです。新しく遊んだ分を反映するには最初から集計してください。%22,H)}O||u(%22p%22,y?%22同じタブ・同じ太鼓番で開始から24時間以内なら、再読み込み後も再開できます。%22:%22途中データはこのページを開いている間だけ再利用できます。%22,H),u(%22button%22,%22集計開始%22,H).type=%22submit%22;const%20Q=await%20new%20Promise(e=%3E{h.signal.addEventListener(%22abort%22,()=%3Ee(null),{once:!0}),H.onsubmit=t=%3E{t.preventDefault();const%20n=new%20Set(G.flatMap((e,t)=%3Ee.checked?[String(t+1)]:[]));n.size?e({selected:n,average:V.valueAsNumber}):m.textContent=%22難易度を1つ以上選んでください。%22}});if(!Q)return;X?.checked&amp;&amp;(x.clear(),v=0,S=!0,_()),v||=Date.now(),g.textContent=%22中止して閉じる%22,H.remove(),m.textContent=%22曲一覧を確認しています…%22;const%20Y=[],Z=u(%22progress%22,%22%22);d.insertBefore(Z,g);const%20ee=u(%22button%22,%22中断して結果を見る%22);d.insertBefore(ee,g),ee.type=%22button%22;let%20te=!1;function%20ne(e,t,n=%22%22){const%20o=R.get(e.song)??{id:e.song,title:%22%22,counts:[],total:0};o.title||=e.title||n,o.counts[Number(e.level)-1]=t,o.total+=t,R.set(e.song,o),q[Number(e.level)-1]+=t,M++}ee.onclick=()=%3E{te=!0,ee.disabled=!0,m.textContent=%22取得中のページを処理して集計を中断します…%22};try{if(O){D=1;const%20de=A(document.body);null===de?j++:ne(O,de,C(document))}else{if(s.pathname.includes(%22login%22))throw%20new%20T(r);const%20ue=F?s.searchParams.get(%22genre%22):null,fe=F?P(document,s):[],me=new%20Map;function%20oe(e,t=null){const%20n=new%20URL(e);n.hash=%22%22,n.searchParams.sort(),me.has(n.href)||me.set(n.href,{address:n,root:t})}fe.length&amp;&amp;oe(s,document);const%20pe=![%22page%22,%22p%22,%22offset%22].some(e=%3Es.searchParams.has(e));for(let%20he=1;he%3C=8;he++)fe.length&amp;&amp;pe&amp;&amp;String(he)===ue&amp;&amp;1===s.searchParams.size||oe(e+t+%22?genre=%22+he);for(const{address:be,root:we}of%20me.values()){if(te)break;if(I+$%3E=100)throw%20new%20T(%22曲一覧の取得を100ページで中断しました。%22);m.textContent=%22曲一覧を確認中…%20%22+(I+$+1)+%22ページ目%22;try{const%20xe=we??await%20z(be),ye=we===document?fe:P(xe,be);if(!ye.length)throw%20new%20Error(%22曲の成績リンクがありません%22);for(const%20ve%20of%20ye){if(!Q.selected.has(ve.level))continue;const%20Se=ve.song+%22/%22+ve.level,_e=J.get(Se);!_e||_e.unplayed&amp;&amp;!ve.unplayed?J.set(Se,ve):!_e.title&amp;&amp;ve.title&amp;&amp;(_e.title=ve.title)}for(const%20ke%20of%20xe.querySelectorAll(%22a[href]%22)){const%20Ee=E(ke.getAttribute(%22href%22),be);if(Ee?.pathname!==t)continue;const%20Ne=[...Ee.searchParams.keys()];Ne.length&amp;&amp;Ne.every(e=%3E[%22genre%22,%22page%22,%22p%22,%22offset%22].includes(e)&amp;&amp;/^\d+$/.test(Ee.searchParams.get(e)))&amp;&amp;oe(Ee)}I++}catch(Ce){if(Ce%20instanceof%20T||h.signal.aborted)throw%20Ce;Y.push([be,%22曲一覧%20%22+be.search,Ce.message]),$++}}D=J.size,Z.max=Math.max(D,1);let%20ge=0;for(const[Pe,Ae]of%20J){if(Z.value=M+j+U,Ae.unplayed){U++;continue}const%20Le=x.get(Pe);if(Le)ne(Ae,Le.count,Le.name);else%20if(!te){m.textContent=%22成績詳細を取得中…%20%22+b.format(M+j+U+1)+%22%20/%20%22+b.format(D)+%22譜面%22;try{const%20Te=await%20z(Ae.address),ze=Te.querySelector(%22.level%22)?.getAttribute(%22src%22)?.match(/level_icon_([1-5])_/)?.[1];if(ze&amp;&amp;ze!==Ae.level)throw%20new%20Error(%22難易度が一致しません%22);const%20Re=A(Te);if(null===Re)throw%20new%20Error(%22プレイ回数を確認できません%22);const%20qe=Ae.title||C(Te);ne(Ae,Re,qe),x.set(Pe,{count:Re,name:qe}),S=!0,x.size%2510==0&amp;&amp;_(),ge=0}catch(Me){if(Me%20instanceof%20T||h.signal.aborted)throw%20Me;if(Y.push([Ae.address,(Ae.title||%22曲番号%20%22+Ae.song)+%22・%22+a[Ae.level-1],Me.message]),j++,ge++,ge%3E=5)throw%20new%20T(%225件続けてプレイ回数を確認できなかったため、取得を中断しました。%22)}}}}te&amp;&amp;(B=%22取得を中断しました。このページで再実行すると取得済みの譜面から再開できます。%22)}catch(Ue){if(h.signal.aborted)return;B=Ue%20instanceof%20T?Ue.message:%22集計中にエラーが発生しました。%22}if(h.signal.aborted)return;_(),Z.remove(),ee.remove(),g.textContent=%22閉じる%22;const%20re=Math.max(D,J.size)-M-j-U;if(M||U&amp;&amp;!B&amp;&amp;!j&amp;&amp;!$){const%20Ie=!!(B||$||j||re);m.textContent=O?%22表示中の譜面のみの集計です。%22:Ie?%22取得できた範囲の集計です。%22:%22曲一覧で確認できた範囲の集計です。%22;const%20$e=q.reduce((e,t)=%3Ee+t,0),je=[...R.values()].filter(e=%3Ee.total%3E0).sort((e,t)=%3Et.total-e.total),Be=u(%22p%22,%22%22,p);u(%22strong%22,%22合計%20%22+b.format($e)+%22プレイ%22,Be),Be.append(%22%20｜%20プレイした曲%20%22+b.format(je.length)+%22曲%22);const%20De=u(%22ul%22,%22%22,p),Oe=new%20Set([2,3,4]);Number.isFinite(Q.average)&amp;&amp;Q.average%3E=1&amp;&amp;Oe.add(Q.average);for(const%20Je%20of%20Oe)u(%22li%22,%221クレジット%20%22+Je+%22曲の場合%E3%80%80約%20%22+b.format(Math.ceil($e/Je))+%22クレジット%22,De);u(%22p%22,%22合計プレイ回数を1クレジットあたりの曲数で割り、切り上げています。途中終了や一覧に残っていないプレイによって、実際のクレジット数と差が出ます。%22,p),B&amp;&amp;u(%22p%22,B,p);const%20Fe=u(%22ul%22,%22%22,p);for(const%20He%20of%20Q.selected){const%20We=Number(He)-1;u(%22li%22,a[We]+%22%E3%80%80%22+b.format(q[We])+%22プレイ%22,Fe)}if(je.length){const%20Ge=u(%22details%22,%22%22,p);u(%22summary%22,%22よく遊んだ曲%20TOP30%22,Ge);const%20Ke=u(%22ol%22,%22%22,Ge);for(const%20Ye%20of%20je.slice(0,30))u(%22li%22,(Ye.title||%22曲番号%20%22+Ye.id)+%22%E3%80%80%22+b.format(Ye.total)+%22プレイ%22,Ke);const%20Ve=u(%22a%22,%22曲別の集計をCSVで保存%22,u(%22p%22,%22%22,p)),Xe=e=%3E&#x27;%22&#x27;+(/^[=+@-]/.test(e.trimStart())?%22&#x27;%22+e:e).replaceAll(&#x27;%22&#x27;,&#x27;%22%22&#x27;)+&#x27;%22&#x27;,Qe=[[%22曲番号%22,%22曲名%22,...a,%22合計%22].join(%22,%22)];for(const%20Ze%20of%20je)Qe.push([Ze.id,Xe(Ze.title),...a.map((e,t)=%3EZe.counts[t]??%22%22),Ze.total].join(%22,%22));k=URL.createObjectURL(new%20Blob([%22\ufeff%22,Qe.join(%22\r\n%22)],{type:%22text/csv;charset=utf-8%22})),Ve.href=k,Ve.download=%22donder_playcount.csv%22}}else%20m.textContent=B||%22プレイ回数を読み取れませんでした。個人プレイ成績の画面を確認してください。%22;if(Y.length){const%20et=u(%22details%22,%22%22,p);u(%22summary%22,%22取得できなかったページ%20%22+Y.length+%22件%22,et);const%20tt=u(%22ul%22,%22%22,et);for(const[nt,ot,rt]of%20Y){const%20st=u(%22li%22,%22%22,tt),at=u(%22a%22,ot,st);at.href=nt.href,at.target=%22_blank%22,at.rel=%22noopener%22,st.append(%22%E3%80%80%22+rt)}}!O&amp;&amp;(I||$||J.size)&amp;&amp;u(%22p%22,%22曲一覧%20%22+I+%22ページ取得・%22+$+%22ページ取得失敗。譜面%20%22+b.format(M)+%22件取得・%22+b.format(U)+%22件は一覧で未プレイ・%22+b.format(j)+%22件取得失敗・%22+b.format(re)+%22件未処理。%22,p),d.scrollTop=0}();">クレジット集計</a>
+<p id="drag-note" role="status"></p>
+<h2>スマホ・手動で登録</h2>
+<p>ボタンで登録用URLをコピーします。ブラウザでブックマークを作り、名前を「クレジット集計」にして、URL欄をコピーした内容で置き換えてください。</p>
+<button type="button" id="copy">登録用URLをコピー</button>
+<p id="status" role="status"></p>
+<details id="manual">
+<summary>手動でコピー・保存する</summary>
+<p>先頭の <code>javascript:</code> から末尾まで、すべてコピーしてください。</p>
+<textarea aria-label="登録用URL" id="url" rows="4" readonly>javascript:!async%20function(){const%20e=%22https://donderhiroba.jp%22,t=%22/score_list.php%22,n=%22/score_detail.php%22,o=%22donder-credit-bookmarklet%22,r=%22ドンだーひろばにログインし「スコアデータ一覧%20→%20個人プレイ成績」の曲一覧を開いてから実行してください。%22,s=new%20URL(location.href),a=[%22かんたん%22,%22ふつう%22,%22むずかしい%22,%22おに%22,%22おに裏%22];if(s.origin!==e)return%20void%20alert(r);if(document.getElementById(o))return;const%20i=document.createElement(%22div%22);i.id=o;const%20c=i.attachShadow({mode:%22open%22}),l=document.createElement(%22style%22);l.textContent=%22\n%20%20%20%20dialog::backdrop{background:%2316202488}\n%20%20%20%20button,a{font:inherit;cursor:pointer}\n%20%20%20%20button{padding:10px%2014px;border-radius:9px;background:%23f4eee6;color:%23412c22;border:0;margin:4px%205px%204px%200}\n%20%20%20%20button[type=submit],a[download]{display:block;box-sizing:border-box;width:100%25;background:%23ae381d;color:white;padding:12px;text-align:center;border-radius:9px;font-weight:700}\n%20%20%20%20fieldset{border:1px%20solid%20%23d7cfc7;border-radius:10px}\n%20%20%20%20label{padding:5px%200}\n%20%20%20%20input{accent-color:%23ae381d;font:inherit}\n%20%20%20%20input[type=checkbox]{width:18px;height:18px;vertical-align:middle}\n%20%20%20%20progress{width:100%25;accent-color:%23ae381d}\n%20%20%20%20strong{font-size:1.25em;color:%23a2351b}\n%20%20%20%20summary{cursor:pointer;font-weight:bold}\n%20%20%20%20ul,ol{padding-left:1.45em}\n%20%20%20%20li{padding:3px%200}\n%20%20%20%20a{color:%2389301e}\n%20%20%20%20p{margin:12px%200}\n%20%20%22;const%20d=document.createElement(%22dialog%22);function%20u(e,t,n=d){const%20o=document.createElement(e);return%20o.textContent=t,n.append(o),o}c.append(l,d),d.setAttribute(%22aria-labelledby%22,o+%22-title%22),d.style.cssText=%22position:fixed;inset:0;margin:auto;width:min(32rem,calc(100%25%20-%202rem));max-height:85vh;padding:1.25rem;box-sizing:border-box;overflow:auto;border:1px%20solid%20%23cbc8c3;border-radius:1rem;background:%23fffdf9;color:%2327231e;font:16px/1.55%20system-ui,sans-serif;box-shadow:0%2012px%2048px%20%230005;text-align:left%22,document.body.append(i);const%20f=u(%22h2%22,%22ドンだーひろば%20クレジット集計%22);f.id=o+%22-title%22,f.style.cssText=%22font-size:1.2rem;margin:0%200%20.6rem;color:inherit%22;const%20m=u(%22p%22,%22集計条件を選んでください。%22);m.setAttribute(%22role%22,%22status%22);const%20p=u(%22div%22,%22%22),g=u(%22button%22,%22閉じる%22);g.type=%22button%22;const%20h=new%20AbortController,b=new%20Intl.NumberFormat(%22ja-JP%22),w=Symbol.for(%22donder-credit.records.v3%22);let%20x=window[w]??=new%20Map,y=%22%22,v=0,S=!1;function%20_(){if(S&amp;&amp;y)try{sessionStorage.setItem(y,JSON.stringify({savedAt:v,entries:[...x]})),S=!1}catch{y=%22%22}}window.addEventListener(%22pagehide%22,_);let%20k=%22%22;function%20E(t,n){if(!t)return%20null;try{const%20o=new%20URL(t,n);return%20o.origin!==e||o.username||o.password?null:o}catch{return%20null}}function%20N(t,o=!1){if(t?.pathname!==n)return%20null;const%20r=t.searchParams.get(%22song_no%22),s=t.searchParams.get(%22level%22);if(!/^\d+$/.test(r??%22%22)||!/^[1-5]$/.test(s??%22%22))return%20null;const%20a=new%20URL(n,e);a.searchParams.set(%22song_no%22,r),a.searchParams.set(%22level%22,s);const%20i=t.searchParams.get(%22genre%22);return/^\d+$/.test(i??%22%22)&amp;&amp;a.searchParams.set(%22genre%22,i),{song:String(Number(r)),level:s,address:a,unplayed:o}}function%20C(e){return%20e?.querySelector(%22.songNameTitleScore,.songNameFontScore,.songName,.songNameArea%20span%22)?.textContent.replace(/\s+/g,%22%20%22).trim()??%22%22}function%20P(t,o){const%20r=[];for(const%20e%20of%20t.querySelectorAll(&#x27;.buttonList%20a[href],%20a[href*=%22score_detail.php%22]&#x27;)){const%20t=E(e.getAttribute(%22href%22),o),n=e.querySelector(&#x27;img.crown,%20img[src*=%22crown_button_%22]&#x27;),s=N(t,/\/crown_button_none(?:_[\w-]+)?\.(?:png|gif|webp)(?:[?%23]|$)/i.test(n?.getAttribute(%22src%22)??%22%22));s&amp;&amp;(s.title=C(e.closest(%22.contentBox%22)),r.push(s))}for(const%20s%20of%20t.querySelectorAll(%22.contentBox%22)){const%20t=s.querySelector(&#x27;a[href*=%22song_no=%22]&#x27;),a=E(t?.getAttribute(%22href%22),o);if(a&amp;&amp;/^\d+$/.test(a.searchParams.get(%22song_no%22)))for(const%20t%20of%20s.querySelectorAll(%22.buttonList%20img%22)){const%20i=t.closest(%22a%22)?.getAttribute(%22href%22);if(N(E(i,o)))continue;const%20c=[%22easy%22,%22normal%22,%22hard%22,%22oni%22,%22oni_ura%22].findLastIndex(e=%3Et.className.includes(e))+1;if(!c)continue;const%20l=new%20URL(n,e);l.searchParams.set(%22song_no%22,a.searchParams.get(%22song_no%22)),l.searchParams.set(%22level%22,c);const%20d=N(l,/crown_button_none[_.]/.test(t.getAttribute(%22src%22)??%22%22));d.title=C(s),r.push(d)}}return%20r}function%20A(e){const%20t=%22プレイ(?:した)?回数%22,n=%22([0-9]+(?:,[0-9]{3})*)%22,o=new%20RegExp(%22(?:^|[^\\p{L}\\p{N}])%22+t+%22\\s*:?\\s*%22+n+%22\\s*回%22,%22gu%22),r=new%20Set,s=e=%3Er.add(Number(e.replace(/,/g,%22%22))),a=e=%3Ee.normalize(%22NFKC%22).replace(/\s+/g,%22%20%22).trim(),i=new%20RegExp(%22^%22+t+%22\\s*:?$%22),c=new%20RegExp(%22^%22+n+%22\\s*回?$%22),l=e.querySelector(%22.stage_cnt%22);if(l){const%20e=a(l.textContent).match(/[0-9]+(?:,[0-9]{3})*/g),t=1===e?.length?e[0]:void%200;if(void%200!==t){const%20e=Number(t.replace(/,/g,%22%22));if(Number.isSafeInteger(e))return%20e}}const%20d=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);for(let%20e=d.nextNode();e;e=d.nextNode())if(/プレイ/.test(e.data)&amp;&amp;!e.parentElement?.closest(%22script,style,noscript,template%22))for(let%20t=e.parentElement,n=0;t&amp;&amp;n%3C4;t=t.parentElement,n++){const%20e=a(t.textContent);if(e.length%3E250)break;const%20n=[...e.matchAll(o)];if(n.length){n.forEach(e=%3Es(e[1]));break}if(i.test(e)){const%20e=a(t.nextElementSibling?.textContent??%22%22).match(c);if(e){s(e[1]);break}}}if(1!==r.size)return%20null;const[u]=r;return%20Number.isSafeInteger(u)?u:null}d.addEventListener(%22close%22,()=%3E{h.abort(),_(),window.removeEventListener(%22pagehide%22,_),k&amp;&amp;URL.revokeObjectURL(k),i.remove()}),g.onclick=()=%3Ed.close(),d.showModal();let%20L=0;class%20T%20extends%20Error{}async%20function%20z(e){const%20t=400-(Date.now()-L);if(t%3E0&amp;&amp;await%20new%20Promise(e=%3EsetTimeout(e,t)),h.signal.aborted)throw%20new%20T(%22集計を中止しました。%22);L=Date.now();const%20n=new%20AbortController,o=()=%3En.abort();h.signal.addEventListener(%22abort%22,o,{once:!0});const%20r=setTimeout(o,12e3);try{const%20t=await%20fetch(e.href,{method:%22GET%22,credentials:%22same-origin%22,redirect:%22manual%22,signal:n.signal});if(%22opaqueredirect%22===t.type||401===t.status||403===t.status)throw%20new%20T(%22ログイン状態を確認できません。ログインし直してからお試しください。%22);if(429===t.status||503===t.status)throw%20new%20T(%22サイトが混み合っているため、取得を中断しました。%22);if(!t.ok)throw%20new%20Error(%22HTTP%20%22+t.status);const%20o=document.createElement(%22template%22);o.innerHTML=await%20t.text();const%20r=o.content;if(r.querySelector(&#x27;form[action*=%22login%22],%20input[type=%22password%22]&#x27;))throw%20new%20T(%22ログイン画面が返されました。ログインし直してからお試しください。%22);return%20r}finally{clearTimeout(r),h.signal.removeEventListener(%22abort%22,o)}}const%20R=new%20Map,q=[0,0,0,0,0];let%20M=0,U=0,I=0,$=0,j=0,B=%22%22,D=0;const%20O=s.pathname===n&amp;&amp;N(s),F=s.pathname===t,J=new%20Map;if(s.searchParams.has(%22taiko_no%22)||s.pathname.includes(%22login%22))return%20void(m.textContent=r);if(!O){m.textContent=%22再開用データを確認しています…%22;try{const%20se=await%20z(new%20URL(%22/mypage_top.php%22,e)),ae=se.querySelector(%22%23mydon_area%22)?.textContent.match(/太鼓番\s*[:：]\s*(\d{12})(?!\d)/)?.[1];if(ae){y=%22donder-credit.v3.%22+ae;const%20ie=JSON.parse(sessionStorage.getItem(y)||%22null%22);ie&amp;&amp;Date.now()-ie.savedAt%3C864e5?(x=new%20Map(ie.entries.filter(([e,t])=%3E/^\d+\/[1-5]$/.test(e)&amp;&amp;Number.isSafeInteger(t?.count)&amp;&amp;t.count%3E=0&amp;&amp;%22string%22==typeof%20t.name)),v=ie.savedAt):(x=new%20Map,sessionStorage.removeItem(y))}}catch(ce){if(h.signal.aborted)return;if(ce%20instanceof%20T)return%20void(m.textContent=ce.message);y=%22%22}}m.textContent=O?%22表示中の1譜面を確認します。全曲の集計は個人プレイ成績の曲一覧で実行してください。%22:%22集計する難易度を選んでください。%22;const%20H=u(%22form%22,%22%22);d.insertBefore(H,g);const%20W=u(%22fieldset%22,%22%22,H);u(%22legend%22,%22集計する難易度%22,W);const%20G=a.map((e,t)=%3E{const%20n=u(%22label%22,%22%22,W);n.style.cssText=%22display:inline-block;margin-right:.65rem%22;const%20o=u(%22input%22,%22%22,n);return%20o.type=%22checkbox%22,o.checked=!O||Number(O.level)===t+1,o.disabled=!!O,n.append(%22%20%22+e),o}),K=u(%22label%22,%221クレジットあたりの曲数（任意）%20%22,u(%22p%22,%22%22,H)),V=u(%22input%22,%22%22,K);let%20X;if(V.type=%22number%22,V.min=%221%22,V.step=%22any%22,V.placeholder=%22例%203%22,V.style.width=%225rem%22,x.size&amp;&amp;!O){const%20le=u(%22label%22,%22%22,u(%22p%22,%22%22,H));X=u(%22input%22,%22%22,le),X.type=%22checkbox%22,le.append(%22%20保存した回数を消して最初から集計する%22),u(%22p%22,(v?new%20Date(v).toLocaleString(%22ja-JP%22)+%22%20開始・%22:%22%22)+b.format(x.size)+%22譜面を取得済みです。新しく遊んだ分を反映するには最初から集計してください。%22,H)}O||u(%22p%22,y?%22同じタブ・同じ太鼓番で開始から24時間以内なら、再読み込み後も再開できます。%22:%22途中データはこのページを開いている間だけ再利用できます。%22,H),u(%22button%22,%22集計開始%22,H).type=%22submit%22;const%20Q=await%20new%20Promise(e=%3E{h.signal.addEventListener(%22abort%22,()=%3Ee(null),{once:!0}),H.onsubmit=t=%3E{t.preventDefault();const%20n=new%20Set(G.flatMap((e,t)=%3Ee.checked?[String(t+1)]:[]));n.size?e({selected:n,average:V.valueAsNumber}):m.textContent=%22難易度を1つ以上選んでください。%22}});if(!Q)return;X?.checked&amp;&amp;(x.clear(),v=0,S=!0,_()),v||=Date.now(),g.textContent=%22中止して閉じる%22,H.remove(),m.textContent=%22曲一覧を確認しています…%22;const%20Y=[],Z=u(%22progress%22,%22%22);d.insertBefore(Z,g);const%20ee=u(%22button%22,%22中断して結果を見る%22);d.insertBefore(ee,g),ee.type=%22button%22;let%20te=!1;function%20ne(e,t,n=%22%22){const%20o=R.get(e.song)??{id:e.song,title:%22%22,counts:[],total:0};o.title||=e.title||n,o.counts[Number(e.level)-1]=t,o.total+=t,R.set(e.song,o),q[Number(e.level)-1]+=t,M++}ee.onclick=()=%3E{te=!0,ee.disabled=!0,m.textContent=%22取得中のページを処理して集計を中断します…%22};try{if(O){D=1;const%20de=A(document.body);null===de?j++:ne(O,de,C(document))}else{if(s.pathname.includes(%22login%22))throw%20new%20T(r);const%20ue=F?s.searchParams.get(%22genre%22):null,fe=F?P(document,s):[],me=new%20Map;function%20oe(e,t=null){const%20n=new%20URL(e);n.hash=%22%22,n.searchParams.sort(),me.has(n.href)||me.set(n.href,{address:n,root:t})}fe.length&amp;&amp;oe(s,document);const%20pe=![%22page%22,%22p%22,%22offset%22].some(e=%3Es.searchParams.has(e));for(let%20he=1;he%3C=8;he++)fe.length&amp;&amp;pe&amp;&amp;String(he)===ue&amp;&amp;1===s.searchParams.size||oe(e+t+%22?genre=%22+he);for(const{address:be,root:we}of%20me.values()){if(te)break;if(I+$%3E=100)throw%20new%20T(%22曲一覧の取得を100ページで中断しました。%22);m.textContent=%22曲一覧を確認中…%20%22+(I+$+1)+%22ページ目%22;try{const%20xe=we??await%20z(be),ye=we===document?fe:P(xe,be);if(!ye.length)throw%20new%20Error(%22曲の成績リンクがありません%22);for(const%20ve%20of%20ye){if(!Q.selected.has(ve.level))continue;const%20Se=ve.song+%22/%22+ve.level,_e=J.get(Se);!_e||_e.unplayed&amp;&amp;!ve.unplayed?J.set(Se,ve):!_e.title&amp;&amp;ve.title&amp;&amp;(_e.title=ve.title)}for(const%20ke%20of%20xe.querySelectorAll(%22a[href]%22)){const%20Ee=E(ke.getAttribute(%22href%22),be);if(Ee?.pathname!==t)continue;const%20Ne=[...Ee.searchParams.keys()];Ne.length&amp;&amp;Ne.every(e=%3E[%22genre%22,%22page%22,%22p%22,%22offset%22].includes(e)&amp;&amp;/^\d+$/.test(Ee.searchParams.get(e)))&amp;&amp;oe(Ee)}I++}catch(Ce){if(Ce%20instanceof%20T||h.signal.aborted)throw%20Ce;Y.push([be,%22曲一覧%20%22+be.search,Ce.message]),$++}}D=J.size,Z.max=Math.max(D,1);let%20ge=0;for(const[Pe,Ae]of%20J){if(Z.value=M+j+U,Ae.unplayed){U++;continue}const%20Le=x.get(Pe);if(Le)ne(Ae,Le.count,Le.name);else%20if(!te){m.textContent=%22成績詳細を取得中…%20%22+b.format(M+j+U+1)+%22%20/%20%22+b.format(D)+%22譜面%22;try{const%20Te=await%20z(Ae.address),ze=Te.querySelector(%22.level%22)?.getAttribute(%22src%22)?.match(/level_icon_([1-5])_/)?.[1];if(ze&amp;&amp;ze!==Ae.level)throw%20new%20Error(%22難易度が一致しません%22);const%20Re=A(Te);if(null===Re)throw%20new%20Error(%22プレイ回数を確認できません%22);const%20qe=Ae.title||C(Te);ne(Ae,Re,qe),x.set(Pe,{count:Re,name:qe}),S=!0,x.size%2510==0&amp;&amp;_(),ge=0}catch(Me){if(Me%20instanceof%20T||h.signal.aborted)throw%20Me;if(Y.push([Ae.address,(Ae.title||%22曲番号%20%22+Ae.song)+%22・%22+a[Ae.level-1],Me.message]),j++,ge++,ge%3E=5)throw%20new%20T(%225件続けてプレイ回数を確認できなかったため、取得を中断しました。%22)}}}}te&amp;&amp;(B=%22取得を中断しました。このページで再実行すると取得済みの譜面から再開できます。%22)}catch(Ue){if(h.signal.aborted)return;B=Ue%20instanceof%20T?Ue.message:%22集計中にエラーが発生しました。%22}if(h.signal.aborted)return;_(),Z.remove(),ee.remove(),g.textContent=%22閉じる%22;const%20re=Math.max(D,J.size)-M-j-U;if(M||U&amp;&amp;!B&amp;&amp;!j&amp;&amp;!$){const%20Ie=!!(B||$||j||re);m.textContent=O?%22表示中の譜面のみの集計です。%22:Ie?%22取得できた範囲の集計です。%22:%22曲一覧で確認できた範囲の集計です。%22;const%20$e=q.reduce((e,t)=%3Ee+t,0),je=[...R.values()].filter(e=%3Ee.total%3E0).sort((e,t)=%3Et.total-e.total),Be=u(%22p%22,%22%22,p);u(%22strong%22,%22合計%20%22+b.format($e)+%22プレイ%22,Be),Be.append(%22%20｜%20プレイした曲%20%22+b.format(je.length)+%22曲%22);const%20De=u(%22ul%22,%22%22,p),Oe=new%20Set([2,3,4]);Number.isFinite(Q.average)&amp;&amp;Q.average%3E=1&amp;&amp;Oe.add(Q.average);for(const%20Je%20of%20Oe)u(%22li%22,%221クレジット%20%22+Je+%22曲の場合%E3%80%80約%20%22+b.format(Math.ceil($e/Je))+%22クレジット%22,De);u(%22p%22,%22合計プレイ回数を1クレジットあたりの曲数で割り、切り上げています。途中終了や一覧に残っていないプレイによって、実際のクレジット数と差が出ます。%22,p),B&amp;&amp;u(%22p%22,B,p);const%20Fe=u(%22ul%22,%22%22,p);for(const%20He%20of%20Q.selected){const%20We=Number(He)-1;u(%22li%22,a[We]+%22%E3%80%80%22+b.format(q[We])+%22プレイ%22,Fe)}if(je.length){const%20Ge=u(%22details%22,%22%22,p);u(%22summary%22,%22よく遊んだ曲%20TOP30%22,Ge);const%20Ke=u(%22ol%22,%22%22,Ge);for(const%20Ye%20of%20je.slice(0,30))u(%22li%22,(Ye.title||%22曲番号%20%22+Ye.id)+%22%E3%80%80%22+b.format(Ye.total)+%22プレイ%22,Ke);const%20Ve=u(%22a%22,%22曲別の集計をCSVで保存%22,u(%22p%22,%22%22,p)),Xe=e=%3E&#x27;%22&#x27;+(/^[=+@-]/.test(e.trimStart())?%22&#x27;%22+e:e).replaceAll(&#x27;%22&#x27;,&#x27;%22%22&#x27;)+&#x27;%22&#x27;,Qe=[[%22曲番号%22,%22曲名%22,...a,%22合計%22].join(%22,%22)];for(const%20Ze%20of%20je)Qe.push([Ze.id,Xe(Ze.title),...a.map((e,t)=%3EZe.counts[t]??%22%22),Ze.total].join(%22,%22));k=URL.createObjectURL(new%20Blob([%22\ufeff%22,Qe.join(%22\r\n%22)],{type:%22text/csv;charset=utf-8%22})),Ve.href=k,Ve.download=%22donder_playcount.csv%22}}else%20m.textContent=B||%22プレイ回数を読み取れませんでした。個人プレイ成績の画面を確認してください。%22;if(Y.length){const%20et=u(%22details%22,%22%22,p);u(%22summary%22,%22取得できなかったページ%20%22+Y.length+%22件%22,et);const%20tt=u(%22ul%22,%22%22,et);for(const[nt,ot,rt]of%20Y){const%20st=u(%22li%22,%22%22,tt),at=u(%22a%22,ot,st);at.href=nt.href,at.target=%22_blank%22,at.rel=%22noopener%22,st.append(%22%E3%80%80%22+rt)}}!O&amp;&amp;(I||$||J.size)&amp;&amp;u(%22p%22,%22曲一覧%20%22+I+%22ページ取得・%22+$+%22ページ取得失敗。譜面%20%22+b.format(M)+%22件取得・%22+b.format(U)+%22件は一覧で未プレイ・%22+b.format(j)+%22件取得失敗・%22+b.format(re)+%22件未処理。%22,p),d.scrollTop=0}();</textarea>
+<p><a id="save-url" download="bookmarklet-url.txt" hidden>登録用URLをテキストで保存</a></p>
+</details>
+<h2>集計する</h2>
+<ol>
+<li><a href="https://donderhiroba.jp/">ドンだーひろば</a>にログインし、「個人プレイ成績」で曲一覧を開きます。新しく遊んだ分は先にひろばの更新ボタンで反映してください。</li>
+<li>登録した「クレジット集計」を実行します。スマホで起動できない場合はアドレスバーに登録名を入力し、候補からブックマークを選びます。</li>
+<li>難易度を選んで「集計開始」を押します。曲数が多いと数十分かかります。成績詳細の画面で実行すると、その譜面だけを確認できます。</li>
+</ol>
+<p>「中断して結果を見る」で途中経過を確認できます。太鼓番を確認できた場合は同じタブで開始から24時間以内に再開できます。前回以降のプレイを反映するには、最初から集計してください。</p>
+<details>
+<summary>ソースコードを確認する</summary>
+<p><a id="save-source" download="bookmarklet.js" hidden>JavaScriptを保存</a></p>
+<pre id="source" tabindex="0">void (async function () {
+  const origin = 'https://donderhiroba.jp';
+  const listPath = '/score_list.php';
+  const detailPath = '/score_detail.php';
+  const title = 'ドンだーひろば クレジット集計';
+  const dialogId = 'donder-credit-bookmarklet';
+  const wrongPage = 'ドンだーひろばにログインし「スコアデータ一覧 → 個人プレイ成績」の曲一覧を開いてから実行してください。';
+  const current = new URL(location.href);
+  const levels = ['かんたん', 'ふつう', 'むずかしい', 'おに', 'おに裏'];
+
+  if (current.origin !== origin) {
+    alert(wrongPage);
+    return;
+  }
+  if (document.getElementById(dialogId)) return;
+
+  const host = document.createElement('div');
+  host.id = dialogId;
+  const shadow = host.attachShadow({ mode: 'open' });
+  const style = document.createElement('style');
+  style.textContent = `
+    dialog::backdrop{background:#16202488}
+    button,a{font:inherit;cursor:pointer}
+    button{padding:10px 14px;border-radius:9px;background:#f4eee6;color:#412c22;border:0;margin:4px 5px 4px 0}
+    button[type=submit],a[download]{display:block;box-sizing:border-box;width:100%;background:#ae381d;color:white;padding:12px;text-align:center;border-radius:9px;font-weight:700}
+    fieldset{border:1px solid #d7cfc7;border-radius:10px}
+    label{padding:5px 0}
+    input{accent-color:#ae381d;font:inherit}
+    input[type=checkbox]{width:18px;height:18px;vertical-align:middle}
+    progress{width:100%;accent-color:#ae381d}
+    strong{font-size:1.25em;color:#a2351b}
+    summary{cursor:pointer;font-weight:bold}
+    ul,ol{padding-left:1.45em}
+    li{padding:3px 0}
+    a{color:#89301e}
+    p{margin:12px 0}
+  `;
+  const dialog = document.createElement('dialog');
+  shadow.append(style, dialog);
+  dialog.setAttribute('aria-labelledby', dialogId + '-title');
+  dialog.style.cssText = 'position:fixed;inset:0;margin:auto;width:min(32rem,calc(100% - 2rem));max-height:85vh;padding:1.25rem;box-sizing:border-box;overflow:auto;border:1px solid #cbc8c3;border-radius:1rem;background:#fffdf9;color:#27231e;font:16px/1.55 system-ui,sans-serif;box-shadow:0 12px 48px #0005;text-align:left';
+  document.body.append(host);
+
+  function element(tag, text, parent = dialog) {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    parent.append(node);
+    return node;
+  }
+
+  const heading = element('h2', title);
+  heading.id = dialogId + '-title';
+  heading.style.cssText = 'font-size:1.2rem;margin:0 0 .6rem;color:inherit';
+  const status = element('p', '集計条件を選んでください。');
+  status.setAttribute('role', 'status');
+  const results = element('div', '');
+  const close = element('button', '閉じる');
+  close.type = 'button';
+  const controller = new AbortController();
+  const format = new Intl.NumberFormat('ja-JP');
+  const pageKey = Symbol.for('donder-credit.records.v3');
+  let cache = window[pageKey] ??= new Map();
+  let storageKey = '';
+  let savedAt = 0;
+  let dirty = false;
+  function saveProgress() {
+    if (!dirty || !storageKey) return;
+    try {
+      sessionStorage.setItem(storageKey, JSON.stringify({ savedAt, entries: [...cache] }));
+      dirty = false;
+    } catch {
+      storageKey = '';
+    }
+  }
+  window.addEventListener('pagehide', saveProgress);
+  let csvURL = '';
+  dialog.addEventListener('close', () =&gt; {
+    controller.abort();
+    saveProgress();
+    window.removeEventListener('pagehide', saveProgress);
+    if (csvURL) URL.revokeObjectURL(csvURL);
+    host.remove();
+  });
+  close.onclick = () =&gt; dialog.close();
+  dialog.showModal();
+
+  function sameSiteURL(href, base) {
+    if (!href) return null;
+    try {
+      const url = new URL(href, base);
+      return url.origin === origin &amp;&amp; !url.username &amp;&amp; !url.password ? url : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function chartFromURL(url, unplayed = false) {
+    if (url?.pathname !== detailPath) return null;
+    const song = url.searchParams.get('song_no');
+    const level = url.searchParams.get('level');
+    if (!/^\d+$/.test(song ?? '') || !/^[1-5]$/.test(level ?? '')) return null;
+
+    // Keep only the parameters used for personal song details.
+    const address = new URL(detailPath, origin);
+    address.searchParams.set('song_no', song);
+    address.searchParams.set('level', level);
+    const genre = url.searchParams.get('genre');
+    if (/^\d+$/.test(genre ?? '')) address.searchParams.set('genre', genre);
+    return { song: String(Number(song)), level, address, unplayed };
+  }
+
+  function songTitle(root) {
+    return root?.querySelector('.songNameTitleScore,.songNameFontScore,.songName,.songNameArea span')?.textContent.replace(/\s+/g, ' ').trim() ?? '';
+  }
+
+  function chartsIn(root, base) {
+    const charts = [];
+    for (const link of root.querySelectorAll('.buttonList a[href], a[href*="score_detail.php"]')) {
+      const url = sameSiteURL(link.getAttribute('href'), base);
+      const crown = link.querySelector('img.crown, img[src*="crown_button_"]');
+      const unplayed = /\/crown_button_none(?:_[\w-]+)?\.(?:png|gif|webp)(?:[?#]|$)/i.test(crown?.getAttribute('src') ?? '');
+      const chart = chartFromURL(url, unplayed);
+      if (chart) {
+        chart.title = songTitle(link.closest('.contentBox'));
+        charts.push(chart);
+      }
+    }
+    // Some listings expose a song link and separate difficulty icons.
+    for (const box of root.querySelectorAll('.contentBox')) {
+      const link = box.querySelector('a[href*="song_no="]');
+      const url = sameSiteURL(link?.getAttribute('href'), base);
+      if (!url || !/^\d+$/.test(url.searchParams.get('song_no'))) continue;
+      for (const icon of box.querySelectorAll('.buttonList img')) {
+        const href = icon.closest('a')?.getAttribute('href');
+        if (chartFromURL(sameSiteURL(href, base))) continue;
+        const level = ['easy','normal','hard','oni','oni_ura'].findLastIndex(name =&gt; icon.className.includes(name)) + 1;
+        if (!level) continue;
+        const detail = new URL(detailPath, origin);
+        detail.searchParams.set('song_no', url.searchParams.get('song_no'));
+        detail.searchParams.set('level', level);
+        const chart = chartFromURL(detail, /crown_button_none[_.]/.test(icon.getAttribute('src') ?? ''));
+        chart.title = songTitle(box);
+        charts.push(chart);
+      }
+    }
+    return charts;
+  }
+
+  function playCount(root) {
+    const label = 'プレイ(?:した)?回数';
+    const number = '([0-9]+(?:,[0-9]{3})*)';
+    const pattern = new RegExp('(?:^|[^\\p{L}\\p{N}])' + label + '\\s*:?\\s*' + number + '\\s*回', 'gu');
+    const counts = new Set();
+    const addCount = (value) =&gt; counts.add(Number(value.replace(/,/g, '')));
+    const normalize = (value) =&gt; value.normalize('NFKC').replace(/\s+/g, ' ').trim();
+    const labelOnly = new RegExp('^' + label + '\\s*:?$');
+    const valueOnly = new RegExp('^' + number + '\\s*回?$');
+    const stage = root.querySelector('.stage_cnt');
+    if (stage) {
+      // Existing Hiroba bookmarklets find the number in this score counter.
+      const stageText = normalize(stage.textContent);
+      const values = stageText.match(/[0-9]+(?:,[0-9]{3})*/g);
+      const count = values?.length === 1 ? values[0] : undefined;
+      if (count !== undefined) {
+        const parsed = Number(count.replace(/,/g, ''));
+        if (Number.isSafeInteger(parsed)) return parsed;
+      }
+    }
+
+    // Handle both inline counters and label/value pairs in tables or lists.
+    const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+    for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+      if (!/プレイ/.test(node.data) || node.parentElement?.closest('script,style,noscript,template')) continue;
+      for (let field = node.parentElement, depth = 0; field &amp;&amp; depth &lt; 4; field = field.parentElement, depth++) {
+        const value = normalize(field.textContent);
+        if (value.length &gt; 250) break;
+        const inline = [...value.matchAll(pattern)];
+        if (inline.length) {
+          inline.forEach(match =&gt; addCount(match[1]));
+          break;
+        }
+        if (labelOnly.test(value)) {
+          const adjacent = normalize(field.nextElementSibling?.textContent ?? '').match(valueOnly);
+          if (adjacent) {
+            addCount(adjacent[1]);
+            break;
+          }
+        }
+      }
+    }
+
+    if (counts.size !== 1) return null;
+    const [count] = counts;
+    return Number.isSafeInteger(count) ? count : null;
+  }
+
+  let lastRequest = 0;
+  class StopCollection extends Error {}
+
+  async function readPage(url) {
+    const delay = 400 - (Date.now() - lastRequest);
+    if (delay &gt; 0) await new Promise(resolve =&gt; setTimeout(resolve, delay));
+    if (controller.signal.aborted) throw new StopCollection('集計を中止しました。');
+    lastRequest = Date.now();
+    const timeout = new AbortController();
+    const abort = () =&gt; timeout.abort();
+    controller.signal.addEventListener('abort', abort, { once: true });
+    const timer = setTimeout(abort, 12000);
+    try {
+      const response = await fetch(url.href, {
+        method: 'GET',
+        credentials: 'same-origin',
+        redirect: 'manual',
+        signal: timeout.signal
+      });
+      if (response.type === 'opaqueredirect' || response.status === 401 || response.status === 403) {
+        throw new StopCollection('ログイン状態を確認できません。ログインし直してからお試しください。');
+      }
+      if (response.status === 429 || response.status === 503) {
+        throw new StopCollection('サイトが混み合っているため、取得を中断しました。');
+      }
+      if (!response.ok) throw new Error('HTTP ' + response.status);
+
+      // Template contents are inert, including scripts and linked images.
+      const template = document.createElement('template');
+      template.innerHTML = await response.text();
+      const root = template.content;
+      if (root.querySelector('form[action*="login"], input[type="password"]')) {
+        throw new StopCollection('ログイン画面が返されました。ログインし直してからお試しください。');
+      }
+      return root;
+    } finally {
+      clearTimeout(timer);
+      controller.signal.removeEventListener('abort', abort);
+    }
+  }
+
+  const songs = new Map();
+  const totalsByLevel = [0, 0, 0, 0, 0];
+  let counted = 0;
+  let zeroFromList = 0;
+  let listPages = 0;
+  let missingList = 0;
+  let missingDetails = 0;
+  let stopped = '';
+  let targetCharts = 0;
+  const detailOnly = current.pathname === detailPath &amp;&amp; chartFromURL(current);
+  const fromList = current.pathname === listPath;
+  const charts = new Map();
+  if (current.searchParams.has('taiko_no') || current.pathname.includes('login')) {
+    status.textContent = wrongPage;
+    return;
+  }
+  if (!detailOnly) {
+    status.textContent = '再開用データを確認しています…';
+    try {
+      const profile = await readPage(new URL('/mypage_top.php', origin));
+      const card = profile.querySelector('#mydon_area')?.textContent.match(/太鼓番\s*[:：]\s*(\d{12})(?!\d)/)?.[1];
+      if (card) {
+        storageKey = 'donder-credit.v3.' + card;
+        const saved = JSON.parse(sessionStorage.getItem(storageKey) || 'null');
+        if (saved &amp;&amp; Date.now() - saved.savedAt &lt; 86400000) {
+          cache = new Map(saved.entries.filter(([key, value]) =&gt;
+            /^\d+\/[1-5]$/.test(key) &amp;&amp; Number.isSafeInteger(value?.count) &amp;&amp; value.count &gt;= 0 &amp;&amp; typeof value.name === 'string'));
+          savedAt = saved.savedAt;
+        } else {
+          cache = new Map();
+          sessionStorage.removeItem(storageKey);
+        }
+      }
+    } catch (error) {
+      if (controller.signal.aborted) return;
+      if (error instanceof StopCollection) {
+        status.textContent = error.message;
+        return;
+      }
+      storageKey = '';
+    }
+  }
+  status.textContent = detailOnly ? '表示中の1譜面を確認します。全曲の集計は個人プレイ成績の曲一覧で実行してください。' : '集計する難易度を選んでください。';
+  const settings = element('form', '');
+  dialog.insertBefore(settings, close);
+  const difficultyField = element('fieldset', '', settings);
+  element('legend', '集計する難易度', difficultyField);
+  const choices = levels.map((name, index) =&gt; {
+    const label = element('label', '', difficultyField);
+    label.style.cssText = 'display:inline-block;margin-right:.65rem';
+    const box = element('input', '', label);
+    box.type = 'checkbox';
+    box.checked = !detailOnly || Number(detailOnly.level) === index + 1;
+    box.disabled = !!detailOnly;
+    label.append(' ' + name);
+    return box;
+  });
+  const averageLabel = element('label', '1クレジットあたりの曲数（任意） ', element('p', '', settings));
+  const averageInput = element('input', '', averageLabel);
+  averageInput.type = 'number';
+  averageInput.min = '1';
+  averageInput.step = 'any';
+  averageInput.placeholder = '例 3';
+  averageInput.style.width = '5rem';
+  let reset;
+  if (cache.size &amp;&amp; !detailOnly) {
+    const label = element('label', '', element('p', '', settings));
+    reset = element('input', '', label);
+    reset.type = 'checkbox';
+    label.append(' 保存した回数を消して最初から集計する');
+    element('p', (savedAt ? new Date(savedAt).toLocaleString('ja-JP') + ' 開始・' : '') + format.format(cache.size) + '譜面を取得済みです。新しく遊んだ分を反映するには最初から集計してください。', settings);
+  }
+  if (!detailOnly) element('p', storageKey ? '同じタブ・同じ太鼓番で開始から24時間以内なら、再読み込み後も再開できます。' : '途中データはこのページを開いている間だけ再利用できます。', settings);
+  const start = element('button', '集計開始', settings);
+  start.type = 'submit';
+  const selection = await new Promise(resolve =&gt; {
+    controller.signal.addEventListener('abort', () =&gt; resolve(null), { once: true });
+    settings.onsubmit = event =&gt; {
+      event.preventDefault();
+      const selected = new Set(choices.flatMap((box, index) =&gt; box.checked ? [String(index + 1)] : []));
+      if (!selected.size) {
+        status.textContent = '難易度を1つ以上選んでください。';
+        return;
+      }
+      resolve({ selected, average: averageInput.valueAsNumber });
+    };
+  });
+  if (!selection) return;
+  if (reset?.checked) {
+    cache.clear();
+    savedAt = 0;
+    dirty = true;
+    saveProgress();
+  }
+  savedAt ||= Date.now();
+  close.textContent = '中止して閉じる';
+  settings.remove();
+  status.textContent = '曲一覧を確認しています…';
+  const failures = [];
+  const progress = element('progress', '');
+  dialog.insertBefore(progress, close);
+  const stop = element('button', '中断して結果を見る');
+  dialog.insertBefore(stop, close);
+  stop.type = 'button';
+  let interrupted = false;
+  stop.onclick = () =&gt; {
+    interrupted = true;
+    stop.disabled = true;
+    status.textContent = '取得中のページを処理して集計を中断します…';
+  };
+
+  function record(chart, count, name = '') {
+    const song = songs.get(chart.song) ?? { id: chart.song, title: '', counts: [], total: 0 };
+    song.title ||= chart.title || name;
+    song.counts[Number(chart.level) - 1] = count;
+    song.total += count;
+    songs.set(chart.song, song);
+    totalsByLevel[Number(chart.level) - 1] += count;
+    counted++;
+  }
+
+  try {
+    if (detailOnly) {
+      targetCharts = 1;
+      const count = playCount(document.body);
+      if (count === null) missingDetails++;
+      else record(detailOnly, count, songTitle(document));
+    } else {
+      if (current.pathname.includes('login')) throw new StopCollection(wrongPage);
+      const currentGenre = fromList ? current.searchParams.get('genre') : null;
+      const initialCharts = fromList ? chartsIn(document, current) : [];
+
+      const listQueue = new Map();
+      function enqueueList(url, root = null) {
+        const address = new URL(url);
+        address.hash = '';
+        address.searchParams.sort();
+        if (!listQueue.has(address.href)) listQueue.set(address.href, { address, root });
+      }
+      if (initialCharts.length) enqueueList(current, document);
+      const onFirstPage = !['page', 'p', 'offset'].some(key =&gt; current.searchParams.has(key));
+      for (let genre = 1; genre &lt;= 8; genre++) {
+        if (initialCharts.length &amp;&amp; onFirstPage &amp;&amp; String(genre) === currentGenre &amp;&amp; current.searchParams.size === 1) continue;
+        enqueueList(origin + listPath + '?genre=' + genre);
+      }
+
+      for (const { address, root } of listQueue.values()) {
+        if (interrupted) break;
+        if (listPages + missingList &gt;= 100) throw new StopCollection('曲一覧の取得を100ページで中断しました。');
+        status.textContent = '曲一覧を確認中… ' + (listPages + missingList + 1) + 'ページ目';
+        try {
+          const page = root ?? await readPage(address);
+          const entries = root === document ? initialCharts : chartsIn(page, address);
+          if (!entries.length) throw new Error('曲の成績リンクがありません');
+          for (const chart of entries) {
+            if (!selection.selected.has(chart.level)) continue;
+            const key = chart.song + '/' + chart.level;
+            const previous = charts.get(key);
+            if (!previous || (previous.unplayed &amp;&amp; !chart.unplayed)) charts.set(key, chart);
+            else if (!previous.title &amp;&amp; chart.title) previous.title = chart.title;
+          }
+          for (const link of page.querySelectorAll('a[href]')) {
+            const next = sameSiteURL(link.getAttribute('href'), address);
+            if (next?.pathname !== listPath) continue;
+            const keys = [...next.searchParams.keys()];
+            if (!keys.length) continue;
+            if (!keys.every(key =&gt; ['genre', 'page', 'p', 'offset'].includes(key) &amp;&amp; /^\d+$/.test(next.searchParams.get(key)))) continue;
+            enqueueList(next);
+          }
+          listPages++;
+        } catch (error) {
+          if (error instanceof StopCollection || controller.signal.aborted) throw error;
+          failures.push([address, '曲一覧 ' + address.search, error.message]);
+          missingList++;
+        }
+      }
+
+      targetCharts = charts.size;
+      progress.max = Math.max(targetCharts, 1);
+      let consecutiveFailures = 0;
+      for (const [key, chart] of charts) {
+        progress.value = counted + missingDetails + zeroFromList;
+        if (chart.unplayed) {
+          zeroFromList++;
+          continue;
+        }
+        const saved = cache.get(key);
+        if (saved) {
+          record(chart, saved.count, saved.name);
+          continue;
+        }
+        if (interrupted) continue;
+        status.textContent = '成績詳細を取得中… ' + format.format(counted + missingDetails + zeroFromList + 1) + ' / ' + format.format(targetCharts) + '譜面';
+        try {
+          const root = await readPage(chart.address);
+          const level = root.querySelector('.level')?.getAttribute('src')?.match(/level_icon_([1-5])_/)?.[1];
+          if (level &amp;&amp; level !== chart.level) throw new Error('難易度が一致しません');
+          const count = playCount(root);
+          if (count === null) throw new Error('プレイ回数を確認できません');
+          const name = chart.title || songTitle(root);
+          record(chart, count, name);
+          cache.set(key, { count, name });
+          dirty = true;
+          if (cache.size % 10 === 0) saveProgress();
+          consecutiveFailures = 0;
+        } catch (error) {
+          if (error instanceof StopCollection || controller.signal.aborted) throw error;
+          failures.push([chart.address, (chart.title || '曲番号 ' + chart.song) + '・' + levels[chart.level - 1], error.message]);
+          missingDetails++;
+          consecutiveFailures++;
+          if (consecutiveFailures &gt;= 5) {
+            throw new StopCollection('5件続けてプレイ回数を確認できなかったため、取得を中断しました。');
+          }
+        }
+      }
+    }
+    if (interrupted) stopped = '取得を中断しました。このページで再実行すると取得済みの譜面から再開できます。';
+  } catch (error) {
+    if (controller.signal.aborted) return;
+    stopped = error instanceof StopCollection ? error.message : '集計中にエラーが発生しました。';
+  }
+
+  if (controller.signal.aborted) return;
+  saveProgress();
+  progress.remove();
+  stop.remove();
+  close.textContent = '閉じる';
+  const unprocessed = Math.max(targetCharts, charts.size) - counted - missingDetails - zeroFromList;
+  if (!counted &amp;&amp; (!zeroFromList || stopped || missingDetails || missingList)) {
+    status.textContent = stopped || 'プレイ回数を読み取れませんでした。個人プレイ成績の画面を確認してください。';
+  } else {
+    const partial = !!(stopped || missingList || missingDetails || unprocessed);
+    status.textContent = detailOnly ? '表示中の譜面のみの集計です。' :
+      partial ? '取得できた範囲の集計です。' : '曲一覧で確認できた範囲の集計です。';
+    const total = totalsByLevel.reduce((sum, count) =&gt; sum + count, 0);
+    const played = [...songs.values()].filter(song =&gt; song.total &gt; 0).sort((left, right) =&gt; right.total - left.total);
+    const totalLine = element('p', '', results);
+    element('strong', '合計 ' + format.format(total) + 'プレイ', totalLine);
+    totalLine.append(' ｜ プレイした曲 ' + format.format(played.length) + '曲');
+
+    const estimates = element('ul', '', results);
+    const assumptions = new Set([2, 3, 4]);
+    if (Number.isFinite(selection.average) &amp;&amp; selection.average &gt;= 1) assumptions.add(selection.average);
+    for (const perCredit of assumptions) {
+      element('li', '1クレジット ' + perCredit + '曲の場合　約 ' + format.format(Math.ceil(total / perCredit)) + 'クレジット', estimates);
+    }
+    element('p', '合計プレイ回数を1クレジットあたりの曲数で割り、切り上げています。途中終了や一覧に残っていないプレイによって、実際のクレジット数と差が出ます。', results);
+    if (stopped) element('p', stopped, results);
+
+    const breakdown = element('ul', '', results);
+    for (const level of selection.selected) {
+      const index = Number(level) - 1;
+      element('li', levels[index] + '　' + format.format(totalsByLevel[index]) + 'プレイ', breakdown);
+    }
+    if (played.length) {
+      const top = element('details', '', results);
+      element('summary', 'よく遊んだ曲 TOP30', top);
+      const rankings = element('ol', '', top);
+      for (const song of played.slice(0, 30)) {
+        element('li', (song.title || '曲番号 ' + song.id) + '　' + format.format(song.total) + 'プレイ', rankings);
+      }
+      const csv = element('a', '曲別の集計をCSVで保存', element('p', '', results));
+      const quote = value =&gt; {
+        const title = /^[=+@-]/.test(value.trimStart()) ? "'" + value : value;
+        return '"' + title.replaceAll('"', '""') + '"';
+      };
+      const rows = [['曲番号', '曲名', ...levels, '合計'].join(',')];
+      for (const song of played) {
+        rows.push([song.id, quote(song.title), ...levels.map((_, index) =&gt; song.counts[index] ?? ''), song.total].join(','));
+      }
+      csvURL = URL.createObjectURL(new Blob(['\ufeff', rows.join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+      csv.href = csvURL;
+      csv.download = 'donder_playcount.csv';
+    }
+  }
+
+  if (failures.length) {
+    const details = element('details', '', results);
+    element('summary', '取得できなかったページ ' + failures.length + '件', details);
+    const list = element('ul', '', details);
+    for (const [url, name, reason] of failures) {
+      const item = element('li', '', list);
+      const link = element('a', name, item);
+      link.href = url.href;
+      link.target = '_blank';
+      link.rel = 'noopener';
+      item.append('　' + reason);
+    }
+  }
+  if (!detailOnly &amp;&amp; (listPages || missingList || charts.size)) {
+    element('p', '曲一覧 ' + listPages + 'ページ取得・' + missingList + 'ページ取得失敗。譜面 ' +
+      format.format(counted) + '件取得・' + format.format(zeroFromList) + '件は一覧で未プレイ・' +
+      format.format(missingDetails) + '件取得失敗・' + format.format(unprocessed) + '件未処理。', results);
+  }
+  dialog.scrollTop = 0;
+})();
+</pre>
+</details>
+</main>
+<script>
+(() => {
+  const field = document.getElementById('url');
+  const message = document.getElementById('status');
+  const drag = document.getElementById('drag');
+  drag.addEventListener('click', event => {
+    event.preventDefault();
+    document.getElementById('drag-note').textContent = 'このリンクをブックマークバーへドラッグするか、下のコピーボタンを使ってください。';
+  });
+
+  function selectURL() {
+    document.getElementById('manual').open = true;
+    field.focus();
+    field.select();
+    field.setSelectionRange(0, field.value.length);
+  }
+
+  field.addEventListener('click', selectURL);
+  document.getElementById('copy').addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(field.value);
+    } catch {
+      selectURL();
+      let copied = false;
+      try {
+        copied = document.execCommand('copy');
+      } catch {
+        // The selected URL is available for manual copying.
+      }
+      if (!copied) {
+        message.textContent = '登録用URLを選択しました。ブラウザの「コピー」を押してください。';
+        return;
+      }
+    }
+    message.textContent = 'コピーしました。ブックマークのURL欄に貼り付けてください。';
+  });
+
+  function download(id, text, type) {
+    const link = document.getElementById(id);
+    link.href = URL.createObjectURL(new Blob([text], { type }));
+    link.hidden = false;
+  }
+  if (URL.createObjectURL) {
+    download('save-url', field.value, 'text/plain;charset=utf-8');
+    download('save-source', document.getElementById('source').textContent, 'text/javascript;charset=utf-8');
+  }
+})();
+</script>
+</body>
+</html>
