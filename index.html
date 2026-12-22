@@ -72,6 +72,7 @@ li{margin:8px 0}
  footer{margin-top:22px;padding:0 6px}
 }
 @media(pointer:coarse){#desktop{display:none}}
+@media(max-width:430px){.switch button{font-size:13px;padding:5px 0}}
 </style>
 </head>
 <body>
@@ -90,21 +91,26 @@ li{margin:8px 0}
 <section class="glass">
 <h2>ブックマークに登録</h2>
 <div class="switch" role="group" aria-label="コピー方法">
-<button id="parts-mode" aria-pressed="true">分割コピー</button>
+<button id="short-mode" aria-pressed="true">短縮版</button>
+<button id="parts-mode" aria-pressed="false">分割コピー</button>
 <button id="full-mode" aria-pressed="false">一括コピー</button>
 </div>
-<div id="split">
+<div id="short-help">
+<p>今あるブックマークのURLを消して、短縮コードを1回貼り付けます。名前は <code>donplay</code> がおすすめです。</p>
+<p class="note">短縮版は起動時にGitHub Pagesから集計プログラムを読み込みます。プレイ記録は端末内で集計します。</p>
+</div>
+<div id="split" hidden>
 <div class="line"><label for="count">分割数</label><select id="count"></select></div>
 <p class="note">ブックマーク名は <code>donplay</code>。最初にURL欄を空にし、番号順に同じ欄の末尾へ貼り足します。空白や改行は入れず、最後に保存してください。</p>
 <div class="line"><b id="position"></b><small id="length"></small></div>
 <div id="pieces" role="group" aria-label="コピーする番号"></div>
 </div>
 <p id="full-help" hidden>ブックマーク名を <code>donplay</code> にして、URL欄をコピーした内容で置き換えます。</p>
-<button id="copy">コピー</button>
+<button id="copy">短縮コードをコピー（361文字）</button>
 <p id="status" role="status"></p>
 <details id="manual">
 <summary>選択して手動でコピー</summary>
-<textarea id="url" rows="3" readonly spellcheck="false" aria-label="コピーするコード"></textarea>
+<textarea id="url" rows="3" readonly spellcheck="false" aria-label="コピーするコード">javascript:(function(d){var%20s=d.createElement('script');s.src='https://toraz009.github.io/donder-credit/donplay-17ee687f1b.js';s.crossOrigin='anonymous';s.referrerPolicy='no-referrer';s.integrity='sha384-F+5ofxtOdb2lsupz75DKECCFmsa40fTuwa2tQAJqa8tvMPGDwvnXXoduQ50t6zFE';s.onerror=function(){alert('Donplay:%20load%20failed')};d.head.appendChild(s)})(document)</textarea>
 <p class="note">表示中のコードをタップすると全選択できます。</p>
 </details>
 </section>
@@ -112,15 +118,15 @@ li{margin:8px 0}
 <footer>
 <details open>
 <summary>スマホで登録・起動する</summary>
-<p>このページをブックマークに追加し、編集画面を開きます。分割コピーでは、各番号をコピーするたびに同じブックマークのURL欄へ貼り付けてください。編集画面を開いたままにできない場合は、途中でも保存し、次に編集するときは末尾にカーソルを置いてください。</p>
+<p>初めての方は、このページをブックマークに追加します。ブックマークを編集してURL欄を短縮コードで置き換え、保存してください。</p>
 <p><b>Android版Chrome</b>　このページのアドレスバーに <code>donplay</code> と入力し、検索を確定せずに★付きのブックマーク候補をタップします。</p>
 <p><b>iPhoneのSafari</b>　ブックマーク一覧から <code>donplay</code> をタップします。</p>
 <p>公開中の登録ページで「起動テスト成功」と表示されたら、<a href="https://donderhiroba.jp/">ドンだーひろば</a>の「個人プレイ成績」で曲一覧を開き、同じ操作で起動します。難易度を選んで「集計開始」を押してください。</p>
 </details>
 <details>
 <summary>コードが途中で切れるとき</summary>
-<p>分割数を増やして、URL欄を空にしてから1番から貼り直してください。✓はコピー済みの印です。貼り付けに失敗した場合は同じ番号を選んで再コピーできます。</p>
-<p>URLの先頭が <code>javascript:</code> であることを確認してください。ブラウザの保存可能なURLの長さに制限がある場合、分割して貼っても保存時に切れることがあります。</p>
+<p>URLの保存時に切れる場合は短縮版を選んでください。分割コピーは1回の貼り付け量だけを減らす方法です。</p>
+<p>短縮版の先頭は <code>javascript:</code>、末尾は <code>)(document)</code> です。「Donplay: load failed」が表示されたら通信状態を確認してください。外部からの読み込みが制限されている場合は一括コピーか分割コピーを使えます。</p>
 </details>
 <details>
 <summary>集計範囲と中断・再開</summary>
@@ -707,7 +713,9 @@ li{margin:8px 0}
   const done = new Set();
   let parts = [];
   let index = 0;
-  let split = true;
+  const shortURL = field.value;
+  let short = true;
+  let split = false;
   let revision = 0;
 
   // Keep each percent-encoded byte intact when splitting the URL.
@@ -745,10 +753,10 @@ li{margin:8px 0}
     index = next;
     remember();
     status.textContent = '';
-    field.value = split ? parts[index] : full;
+    field.value = short ? shortURL : split ? parts[index] : full;
     get('position').textContent = (index + 1) + ' / ' + parts.length;
     get('length').textContent = field.value.length.toLocaleString('ja-JP') + ' 文字';
-    copy.textContent = split ? (index + 1) + '番をコピー' : '登録用URLをコピー';
+    copy.textContent = short ? '短縮コードをコピー（' + shortURL.length + '文字）' : split ? (index + 1) + '番をコピー' : '登録用URLをコピー';
     Array.from(pieces.children).forEach((button, i) => {
       button.setAttribute('aria-pressed', String(i === index));
       button.classList.toggle('done', done.has(i));
@@ -769,16 +777,21 @@ li{margin:8px 0}
     selectPart(0);
     if (changed) status.textContent = '分割数を変更しました。URL欄を空にして1番から貼り直してください。';
   }
-  function mode(useParts) {
-    split = useParts;
+  function mode(choice) {
+    short = choice === 'short';
+    split = choice === 'parts';
+    get('short-mode').setAttribute('aria-pressed', String(short));
+    get('short-help').hidden = !short;
+    get('manual').open = false;
     get('parts-mode').setAttribute('aria-pressed', String(split));
-    get('full-mode').setAttribute('aria-pressed', String(!split));
+    get('full-mode').setAttribute('aria-pressed', String(choice === 'full'));
     get('split').hidden = !split;
-    get('full-help').hidden = split;
+    get('full-help').hidden = choice !== 'full';
     selectPart(index);
   }
-  get('parts-mode').onclick = () => mode(true);
-  get('full-mode').onclick = () => mode(false);
+  get('short-mode').onclick = () => mode('short');
+  get('parts-mode').onclick = () => mode('parts');
+  get('full-mode').onclick = () => mode('full');
   count.onchange = reset;
   let previous;
   try { previous = JSON.parse(sessionStorage.getItem(key)); } catch {}
@@ -786,6 +799,7 @@ li{margin:8px 0}
     count.value = previous.count;
   }
   reset();
+  if (location.protocol === 'file:') mode('full');
   if (Array.isArray(previous?.done) && parts[previous.index]) {
     previous.done.forEach(i => done.add(i));
     selectPart(previous.index);
@@ -821,7 +835,7 @@ li{margin:8px 0}
     }
     if (version !== revision) return;
     if (!split) {
-      status.textContent = '全文をコピーしました。URL欄に貼り付けてください。';
+      status.textContent = short ? '短縮コードをコピーしました。URL欄をすべて置き換えてください。' : '全文をコピーしました。URL欄に貼り付けてください。';
       return;
     }
     done.add(index);
